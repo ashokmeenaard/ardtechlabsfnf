@@ -12,9 +12,22 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   if (!res.ok) {
-    const error = await res.json().catch(() => ({ error: res.statusText }));
-    throw new Error(error.error || error.message || `Request failed: ${res.status}`);
+    // The backend may return HTML (e.g. default Spring error pages) or JSON.
+    // Try JSON first; fall back to the HTTP status text.
+    let errorMessage = `Request failed: ${res.status}`;
+    try {
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const error = await res.json();
+        errorMessage = error.error || error.message || errorMessage;
+      }
+    } catch {
+      // ignore parse failures
+    }
+    throw new Error(errorMessage);
   }
+  // Handle 204 No Content (e.g. DELETE responses)
+  if (res.status === 204) return undefined as unknown as T;
   return res.json();
 }
 

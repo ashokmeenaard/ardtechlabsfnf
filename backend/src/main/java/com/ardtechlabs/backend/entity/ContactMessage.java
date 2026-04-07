@@ -1,6 +1,8 @@
 package com.ardtechlabs.backend.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import java.time.LocalDateTime;
 
@@ -15,6 +17,8 @@ public class ContactMessage {
     private String firstName;
     private String lastName;
 
+    @NotBlank(message = "Email is required")
+    @Email(message = "Must be a valid email address")
     @Column(nullable = false)
     private String email;
 

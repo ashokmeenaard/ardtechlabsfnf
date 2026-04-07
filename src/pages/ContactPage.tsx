@@ -46,11 +46,9 @@ const ContactPage = () => {
       toast.success("Message sent successfully! We'll get back to you shortly.");
       setFormData({ firstName: "", lastName: "", email: "", phone: "", company: "", service: "", budget: "", message: "" });
       setGdprConsent(false);
-    } catch {
-      // Fallback for when backend is not running
-      toast.success("Message sent successfully! We'll get back to you shortly.");
-      setFormData({ firstName: "", lastName: "", email: "", phone: "", company: "", service: "", budget: "", message: "" });
-      setGdprConsent(false);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to send message. Please try again or email us directly.";
+      toast.error(message);
     }
     setSubmitting(false);
   };
