@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { adminApi } from "@/services/api";
 import {
   Code, FolderOpen, Briefcase, Star, HelpCircle,
@@ -72,18 +73,18 @@ export default function DashboardPage() {
         <h2 className="text-sm font-bold text-foreground mb-3">Quick Actions</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {[
-            { label: "Add Service", href: "/admin/services" },
-            { label: "Add Project", href: "/admin/projects" },
-            { label: "View Messages", href: "/admin/messages" },
-            { label: "Edit FAQs", href: "/admin/faqs" },
+            { label: "Add Service", to: "/admin/services" },
+            { label: "Add Project", to: "/admin/projects" },
+            { label: "View Messages", to: "/admin/messages" },
+            { label: "Edit FAQs", to: "/admin/faqs" },
           ].map((action) => (
-            <a
+            <Link
               key={action.label}
-              href={action.href}
+              to={action.to}
               className="px-3 py-2 bg-foreground/[0.04] border border-foreground/[0.08] rounded-lg text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors text-center"
             >
               {action.label}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

@@ -1,5 +1,7 @@
 package com.ardtechlabs.backend.config;
 
+import com.ardtechlabs.backend.security.JwtAccessDeniedHandler;
+import com.ardtechlabs.backend.security.JwtAuthEntryPoint;
 import com.ardtechlabs.backend.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,16 +19,31 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
+    private final JwtAuthEntryPoint authEntryPoint;
+    private final JwtAccessDeniedHandler accessDeniedHandler;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtFilter) {
+    public SecurityConfig(JwtAuthenticationFilter jwtFilter,
+                          JwtAuthEntryPoint authEntryPoint,
+                          JwtAccessDeniedHandler accessDeniedHandler) {
         this.jwtFilter = jwtFilter;
+        this.authEntryPoint = authEntryPoint;
+        this.accessDeniedHandler = accessDeniedHandler;
     }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+            // Enable CORS using the CorsConfigurationSource bean from CorsConfig.
+            // Without this, Spring Security rejects preflight OPTIONS requests with
+            // 403 before they ever reach the MVC CORS handler.
+            .cors(cors -> {})
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            // Return JSON error bodies instead of HTML for 401/403
+            .exceptionHandling(eh -> eh
+                .authenticationEntryPoint(authEntryPoint)
+                .accessDeniedHandler(accessDeniedHandler)
+            )
             .authorizeHttpRequests(auth -> auth
                 // Public API endpoints (GET only)
                 .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()

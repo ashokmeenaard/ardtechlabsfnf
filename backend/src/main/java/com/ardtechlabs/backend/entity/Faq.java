@@ -1,6 +1,7 @@
 package com.ardtechlabs.backend.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 @Entity
@@ -11,9 +12,11 @@ public class Faq {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Question is required")
     @Column(columnDefinition = "TEXT", nullable = false)
     private String question;
 
+    @NotBlank(message = "Answer is required")
     @Column(columnDefinition = "TEXT", nullable = false)
     private String answer;
 

@@ -3,6 +3,7 @@ package com.ardtechlabs.backend.controller;
 import com.ardtechlabs.backend.dto.DashboardStats;
 import com.ardtechlabs.backend.entity.*;
 import com.ardtechlabs.backend.repository.*;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -61,10 +62,10 @@ public class AdminController {
     public List<Service> getAllServices() { return serviceRepo.findAll(); }
 
     @PostMapping("/services")
-    public Service createService(@RequestBody Service service) { return serviceRepo.save(service); }
+    public Service createService(@Valid @RequestBody Service service) { return serviceRepo.save(service); }
 
     @PutMapping("/services/{id}")
-    public ResponseEntity<Service> updateService(@PathVariable Long id, @RequestBody Service service) {
+    public ResponseEntity<Service> updateService(@PathVariable Long id, @Valid @RequestBody Service service) {
         return serviceRepo.findById(id).map(existing -> {
             service.setId(id);
             return ResponseEntity.ok(serviceRepo.save(service));
@@ -82,10 +83,10 @@ public class AdminController {
     public List<Project> getAllProjects() { return projectRepo.findAll(); }
 
     @PostMapping("/projects")
-    public Project createProject(@RequestBody Project project) { return projectRepo.save(project); }
+    public Project createProject(@Valid @RequestBody Project project) { return projectRepo.save(project); }
 
     @PutMapping("/projects/{id}")
-    public ResponseEntity<Project> updateProject(@PathVariable Long id, @RequestBody Project project) {
+    public ResponseEntity<Project> updateProject(@PathVariable Long id, @Valid @RequestBody Project project) {
         return projectRepo.findById(id).map(existing -> {
             project.setId(id);
             return ResponseEntity.ok(projectRepo.save(project));
@@ -103,10 +104,10 @@ public class AdminController {
     public List<CaseStudy> getAllCaseStudies() { return caseStudyRepo.findAll(); }
 
     @PostMapping("/case-studies")
-    public CaseStudy createCaseStudy(@RequestBody CaseStudy cs) { return caseStudyRepo.save(cs); }
+    public CaseStudy createCaseStudy(@Valid @RequestBody CaseStudy cs) { return caseStudyRepo.save(cs); }
 
     @PutMapping("/case-studies/{id}")
-    public ResponseEntity<CaseStudy> updateCaseStudy(@PathVariable Long id, @RequestBody CaseStudy cs) {
+    public ResponseEntity<CaseStudy> updateCaseStudy(@PathVariable Long id, @Valid @RequestBody CaseStudy cs) {
         return caseStudyRepo.findById(id).map(existing -> {
             cs.setId(id);
             return ResponseEntity.ok(caseStudyRepo.save(cs));
@@ -124,10 +125,10 @@ public class AdminController {
     public List<Testimonial> getAllTestimonials() { return testimonialRepo.findAll(); }
 
     @PostMapping("/testimonials")
-    public Testimonial createTestimonial(@RequestBody Testimonial t) { return testimonialRepo.save(t); }
+    public Testimonial createTestimonial(@Valid @RequestBody Testimonial t) { return testimonialRepo.save(t); }
 
     @PutMapping("/testimonials/{id}")
-    public ResponseEntity<Testimonial> updateTestimonial(@PathVariable Long id, @RequestBody Testimonial t) {
+    public ResponseEntity<Testimonial> updateTestimonial(@PathVariable Long id, @Valid @RequestBody Testimonial t) {
         return testimonialRepo.findById(id).map(existing -> {
             t.setId(id);
             return ResponseEntity.ok(testimonialRepo.save(t));
@@ -145,10 +146,10 @@ public class AdminController {
     public List<Faq> getAllFaqs() { return faqRepo.findAll(); }
 
     @PostMapping("/faqs")
-    public Faq createFaq(@RequestBody Faq faq) { return faqRepo.save(faq); }
+    public Faq createFaq(@Valid @RequestBody Faq faq) { return faqRepo.save(faq); }
 
     @PutMapping("/faqs/{id}")
-    public ResponseEntity<Faq> updateFaq(@PathVariable Long id, @RequestBody Faq faq) {
+    public ResponseEntity<Faq> updateFaq(@PathVariable Long id, @Valid @RequestBody Faq faq) {
         return faqRepo.findById(id).map(existing -> {
             faq.setId(id);
             return ResponseEntity.ok(faqRepo.save(faq));
@@ -166,10 +167,10 @@ public class AdminController {
     public List<TeamMember> getAllTeam() { return teamRepo.findAll(); }
 
     @PostMapping("/team")
-    public TeamMember createTeamMember(@RequestBody TeamMember tm) { return teamRepo.save(tm); }
+    public TeamMember createTeamMember(@Valid @RequestBody TeamMember tm) { return teamRepo.save(tm); }
 
     @PutMapping("/team/{id}")
-    public ResponseEntity<TeamMember> updateTeamMember(@PathVariable Long id, @RequestBody TeamMember tm) {
+    public ResponseEntity<TeamMember> updateTeamMember(@PathVariable Long id, @Valid @RequestBody TeamMember tm) {
         return teamRepo.findById(id).map(existing -> {
             tm.setId(id);
             return ResponseEntity.ok(teamRepo.save(tm));
@@ -187,10 +188,10 @@ public class AdminController {
     public List<TechStack> getAllTechStack() { return techStackRepo.findAll(); }
 
     @PostMapping("/tech-stack")
-    public TechStack createTechStack(@RequestBody TechStack ts) { return techStackRepo.save(ts); }
+    public TechStack createTechStack(@Valid @RequestBody TechStack ts) { return techStackRepo.save(ts); }
 
     @PutMapping("/tech-stack/{id}")
-    public ResponseEntity<TechStack> updateTechStack(@PathVariable Long id, @RequestBody TechStack ts) {
+    public ResponseEntity<TechStack> updateTechStack(@PathVariable Long id, @Valid @RequestBody TechStack ts) {
         return techStackRepo.findById(id).map(existing -> {
             ts.setId(id);
             return ResponseEntity.ok(techStackRepo.save(ts));
@@ -208,10 +209,10 @@ public class AdminController {
     public List<HireTalent> getAllHireTalents() { return hireTalentRepo.findAll(); }
 
     @PostMapping("/hire-talents")
-    public HireTalent createHireTalent(@RequestBody HireTalent ht) { return hireTalentRepo.save(ht); }
+    public HireTalent createHireTalent(@Valid @RequestBody HireTalent ht) { return hireTalentRepo.save(ht); }
 
     @PutMapping("/hire-talents/{id}")
-    public ResponseEntity<HireTalent> updateHireTalent(@PathVariable Long id, @RequestBody HireTalent ht) {
+    public ResponseEntity<HireTalent> updateHireTalent(@PathVariable Long id, @Valid @RequestBody HireTalent ht) {
         return hireTalentRepo.findById(id).map(existing -> {
             ht.setId(id);
             return ResponseEntity.ok(hireTalentRepo.save(ht));
